@@ -10,4 +10,11 @@ select
     precipitation_mm,
     vent_kmh,
     chargement_id
-from {{ ref('stg_meteo_horaire') }}
+from {{ ref('stg_meteo_horaire') }} as s
+where not exists (
+    select 1
+    from {{ ref('qua_mesures_rejetees') }} as q
+    where q.source = 'meteo_horaire'
+        and q.cle = s.ville
+        and q.horodatage_utc = s.horodatage_utc
+)

@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: qua_mesures_rejetees
+    columns:
+      - name: motif
+        data_tests: [not_null]
+      - name: source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['eco2mix_regional', 'eco2mix_national', 'meteo_horaire']

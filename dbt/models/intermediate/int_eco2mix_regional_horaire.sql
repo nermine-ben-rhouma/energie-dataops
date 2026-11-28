@@ -15,8 +15,15 @@ with horaire as (
         avg(pompage_mw)                     as pompage_mw,
         avg(echanges_physiques_mw)          as echanges_physiques_mw,
         max(chargement_id)                  as chargement_id
-    from {{ ref('stg_eco2mix_regional') }}
-    group by 1, 2
+        from {{ ref('stg_eco2mix_regional') }} as s
+    where not exists (
+        select 1
+        from {{ ref('qua_mesures_rejetees') }} as q
+        where q.source = 'eco2mix_regional'
+            and q.cle = s.code_region
+            and q.horodatage_utc = s.horodatage_utc
+    )
+        group by 1, 2
 )
 
 select

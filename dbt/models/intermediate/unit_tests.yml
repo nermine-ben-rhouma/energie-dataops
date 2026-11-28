@@ -9,6 +9,8 @@ unit_tests:
         rows:
           - {horodatage_utc: "2024-01-01 10:00:00+00", code_region: "11", consommation_mw: 100, thermique_mw: 10, eolien_mw: 4, pompage_mw: -50}
           - {horodatage_utc: "2024-01-01 10:30:00+00", code_region: "11", consommation_mw: 200, thermique_mw: 30, eolien_mw: 6, pompage_mw: -50}
+      - input: ref('qua_mesures_rejetees')
+        rows: []         
     expect:
       rows:
         - {code_region: "11", nb_mesures: 2, consommation_mw: 150, production_mw: 25}
@@ -22,6 +24,8 @@ unit_tests:
           - {ville: "Paris"}
           - {ville: "Lyon"}
           - {ville: "Marseille"}
+      - input: ref('qua_mesures_rejetees')
+        rows: []    
     expect:
       rows:
         - {ville: "Paris", code_region: "11"}
