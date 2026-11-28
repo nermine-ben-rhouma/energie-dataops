@@ -1,0 +1,9 @@
+    ci:
+      type: duckdb
+      path: "{{ env_var('DBT_DB_PATH', '/data/ci.duckdb') }}"
+      settings:
+        TimeZone: UTC
+      attach:
+        - path: "{{ env_var('DBT_RAW_PATH', '/data/energie.duckdb') }}"
+          alias: raw_db
+          read_only: true
