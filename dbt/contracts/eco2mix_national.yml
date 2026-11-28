@@ -1,0 +1,16 @@
+source: eco2mix_national
+table: raw.eco2mix_national
+proprietaire: Nadine Snoussi
+responsable_ingestion: Nermine Ben Rhouma
+retention: illimitee
+cle: [date_heure]
+colonnes:
+  date_heure: {type: TIMESTAMP WITH TIME ZONE, obligatoire: true}
+  date: {type: VARCHAR, obligatoire: true}
+  consommation: {type: BIGINT, min: 0, max: 150000}
+  nucleaire: {type: BIGINT}
+  eolien: {type: BIGINT}
+  solaire: {type: BIGINT}
+  hydraulique: {type: BIGINT}
+  gaz: {type: BIGINT}
+  taux_co2: {type: BIGINT}
