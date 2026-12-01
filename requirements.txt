@@ -2,3 +2,4 @@ dlt[duckdb]
 requests
 prefect>=3
 python-dotenv
+duckdb==1.5.6
