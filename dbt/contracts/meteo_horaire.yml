@@ -1,0 +1,11 @@
+source: meteo_horaire
+table: raw.meteo_horaire
+proprietaire: Nermine Ben Rhouma
+retention: illimitee
+cle: [ville, heure]
+colonnes:
+  ville: {type: VARCHAR, obligatoire: true, valeurs: [Paris, Lyon, Marseille]}
+  heure: {type: TIMESTAMP WITH TIME ZONE, obligatoire: true}
+  temperature_2m: {type: DOUBLE, min: -40, max: 55}
+  precipitation: {type: DOUBLE, min: 0}
+  wind_speed_10m: {type: DOUBLE, min: 0}

@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_eco2mix_national
+    columns:
+      - name: horodatage_utc
+        data_tests: [unique, not_null]
+
+  - name: stg_eco2mix_regional
+    columns:
+      - name: horodatage_utc
+        data_tests: [not_null]
+      - name: code_region
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['11', '24', '27', '28', '32', '44', '52', '53', '75', '76', '84', '93']
+
+  - name: stg_meteo_horaire
+    columns:
+      - name: horodatage_utc
+        data_tests: [not_null]
+      - name: ville
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Paris', 'Lyon', 'Marseille']

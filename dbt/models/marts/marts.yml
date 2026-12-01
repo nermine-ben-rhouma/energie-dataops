@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_region
+    columns:
+      - name: code_region
+        data_tests: [unique, not_null]
+      - name: nom_region
+        data_tests: [not_null]
+
+  - name: dim_date
+    columns:
+      - name: date_jour
+        data_tests: [unique, not_null]
+      - name: saison
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['hiver', 'printemps', 'ete', 'automne']
+
+  - name: fct_energie_horaire
+    columns:
+      - name: heure_utc
+        data_tests: [not_null]
+      - name: code_region
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_region')
+                field: code_region
+      - name: date_jour
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_jour

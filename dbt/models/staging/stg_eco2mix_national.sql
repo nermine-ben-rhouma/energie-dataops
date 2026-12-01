@@ -1,0 +1,21 @@
+select
+    date_heure                      as horodatage_utc,
+    cast("date" as date)            as date_locale,
+    perimetre,
+    nature,
+    consommation                    as consommation_mw,
+    prevision_j1                    as prevision_j1_mw,
+    prevision_j                     as prevision_j_mw,
+    nucleaire                       as nucleaire_mw,
+    eolien                          as eolien_mw,
+    solaire                         as solaire_mw,
+    hydraulique                     as hydraulique_mw,
+    gaz                             as gaz_mw,
+    charbon                         as charbon_mw,
+    fioul                           as fioul_mw,
+    bioenergies                     as bioenergies_mw,
+    pompage                         as pompage_mw,
+    ech_physiques                   as echanges_physiques_mw,
+    taux_co2                        as taux_co2_g_kwh,
+    _dlt_load_id                    as chargement_id
+from {{ source('raw', 'eco2mix_national') }}

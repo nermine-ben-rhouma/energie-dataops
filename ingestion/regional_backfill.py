@@ -48,11 +48,11 @@ def eco2mix_regional(annee: int, mois: int):
     )
     r.raise_for_status()
     lignes = []
-    for l in r.json():
-        if not l.get("date_heure"):
+    for mesure in r.json():
+        if not mesure.get("date_heure"):
             continue
-        ligne = {c: l.get(c) for c in COLONNES_TEXTE}
-        ligne.update({c: en_nombre(l.get(c)) for c in COLONNES_NOMBRE})
+        ligne = {c: mesure.get(c) for c in COLONNES_TEXTE}
+        ligne.update({c: en_nombre(mesure.get(c)) for c in COLONNES_NOMBRE})
         lignes.append(ligne)
     yield lignes
 

@@ -1,0 +1,22 @@
+source: eco2mix_regional
+table: raw.eco2mix_regional
+proprietaire: Nadine Snoussi
+responsable_ingestion: Nermine Ben Rhouma
+retention: illimitee
+cle: [code_insee_region, date_heure]
+colonnes:
+  code_insee_region:
+    type: VARCHAR
+    obligatoire: true
+    valeurs: ['11', '24', '27', '28', '32', '44', '52', '53', '75', '76', '84', '93']
+  libelle_region: {type: VARCHAR, obligatoire: true}
+  date_heure: {type: TIMESTAMP WITH TIME ZONE, obligatoire: true}
+  consommation: {type: DOUBLE, min: 0}
+  thermique: {type: DOUBLE}
+  nucleaire: {type: DOUBLE}
+  eolien: {type: DOUBLE}
+  solaire: {type: DOUBLE}
+  hydraulique: {type: DOUBLE}
+  pompage: {type: DOUBLE}
+  bioenergies: {type: DOUBLE}
+  ech_physiques: {type: DOUBLE}
