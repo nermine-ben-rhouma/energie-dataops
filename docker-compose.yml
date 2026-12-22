@@ -67,8 +67,20 @@ services:
     volumes:
       - ./dbt:/dbt
       - ./data:/data
+  metabase:
+    image: ghcr.io/motherduckdb/metabase-duckdb:latest
+    container_name: energie-metabase
+    profiles: ["bi"]
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./data/metabase_app:/metabase-data
+      - ./data/metabase:/duckdb
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
 
 volumes:
   minio_data:
   grafana_data:
   prefect_data:
+  metabase_data:
